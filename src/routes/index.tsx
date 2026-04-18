@@ -65,18 +65,20 @@ function Hero() {
         </div>
 
         <div className="relative lg:col-span-5">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-paper shadow-lift">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-ink shadow-lift">
             <img
               src={heroImg}
-              alt="Creative network visualization with portfolio paths"
+              alt="Creative network visualization connecting designers, brands and opportunities"
               width={1376}
               height={800}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-right scale-[1.15]"
             />
+            {/* Subtle warm overlay to harmonize with cream palette */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-ink/40 via-transparent to-coral/10 mix-blend-multiply" />
           </div>
-          {/* Floating cards */}
+          {/* Floating accent cards (positioned over neutral edges only) */}
           <div
-            className="absolute -left-6 top-10 hidden w-48 rounded-2xl bg-paper p-4 shadow-lift animate-float md:block"
+            className="absolute -left-4 top-8 hidden w-44 rounded-2xl bg-paper p-4 shadow-lift animate-float md:block"
             style={{ ["--r" as string]: "-4deg" }}
           >
             <div className="text-[10px] uppercase tracking-widest text-muted-foreground">New role</div>
@@ -84,12 +86,12 @@ function Hero() {
             <div className="mt-2 text-xs text-primary font-semibold">$2.5k – $4.5k</div>
           </div>
           <div
-            className="absolute -right-4 bottom-12 hidden w-44 rounded-2xl bg-ink p-4 text-primary-foreground shadow-lift animate-float md:block"
+            className="absolute -right-3 bottom-10 hidden w-40 rounded-2xl bg-cream p-4 shadow-lift animate-float md:block"
             style={{ ["--r" as string]: "5deg", animationDelay: "1.5s" }}
           >
-            <div className="text-[10px] uppercase tracking-widest text-primary-foreground/60">Application</div>
-            <div className="mt-1 font-display text-sm font-semibold">Accepted ✦</div>
-            <div className="mt-1 text-xs text-primary-foreground/70">Lumen Labs · Motion</div>
+            <div className="text-[10px] uppercase tracking-widest text-coral">Application</div>
+            <div className="mt-1 font-display text-sm font-semibold text-ink">Accepted ✦</div>
+            <div className="mt-1 text-xs text-foreground/70">Lumen Labs · Motion</div>
           </div>
         </div>
       </div>
