@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Sparkles, Users, Zap, Check } from "lucide-react";
-import heroImg from "@/assets/hero-creativo.jpg";
+import heroImg from "@/assets/hero-creativo.png";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 
@@ -68,9 +68,9 @@ function Hero() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-paper shadow-lift">
             <img
               src={heroImg}
-              alt="Creative professional working with portfolio and job cards"
-              width={1536}
-              height={1280}
+              alt="Creative network visualization with portfolio paths"
+              width={1376}
+              height={800}
               className="h-full w-full object-cover"
             />
           </div>
