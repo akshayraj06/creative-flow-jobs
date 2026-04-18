@@ -4,12 +4,13 @@ import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { type ReactNode } from "react";
 
-const navItems = [
+type NavItem = { to: string; label: string; icon: typeof LayoutGrid; exact?: boolean };
+const navItems: NavItem[] = [
   { to: "/dashboard", label: "Job feed", icon: LayoutGrid, exact: true },
   { to: "/dashboard/saved", label: "Saved jobs", icon: Bookmark },
   { to: "/dashboard/applications", label: "Applications", icon: Send },
   { to: "/dashboard/profile", label: "Profile", icon: User },
-] as const;
+];
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const { profile, signOut } = useAuth();
