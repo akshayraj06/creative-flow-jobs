@@ -7,9 +7,9 @@ export function SiteHeader() {
   const { user } = useAuth();
   return (
     <header className="sticky top-0 z-30 border-b border-border/60 bg-cream/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         <Link to="/" className="flex items-center" aria-label="Creativo home">
-          <img src={logo} alt="Creativo" className="h-9 w-auto" style={{ objectFit: "contain" }} />
+          <img src={logo} alt="Creativo" className="h-14 md:h-16 w-auto" style={{ objectFit: "contain" }} />
         </Link>
         <nav className="hidden items-center gap-8 md:flex text-sm font-medium text-foreground/80">
           <Link to="/" hash="features" className="hover:text-foreground transition">Features</Link>
