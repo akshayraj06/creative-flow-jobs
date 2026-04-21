@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import logo from "@/assets/creativo-logo.jpg";
+import logo from "@/assets/creativo-logo.png";
 
 const searchSchema = z.object({
   mode: z.enum(["login", "signup"]).optional(),
@@ -39,7 +39,7 @@ function AuthPage() {
         <div className="relative hidden flex-col justify-between overflow-hidden bg-ink p-10 text-primary-foreground lg:flex">
           <Link to="/" className="flex items-center" aria-label="Creativo home">
             <span className="inline-flex items-center rounded-xl bg-cream px-3 py-2">
-              <img src={logo} alt="Creativo" className="h-8 w-auto" width={32} height={32} style={{ objectFit: "contain" }} />
+              <img src={logo} alt="Creativo" className="h-8 w-auto" style={{ objectFit: "contain" }} />
             </span>
           </Link>
           <div>
