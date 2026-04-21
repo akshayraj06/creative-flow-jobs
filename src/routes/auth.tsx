@@ -38,8 +38,8 @@ function AuthPage() {
         {/* Left brand panel */}
         <div className="relative hidden flex-col justify-between overflow-hidden bg-ink p-10 text-primary-foreground lg:flex">
           <Link to="/" className="flex items-center" aria-label="Creativo home">
-            <span className="inline-flex items-center rounded-xl bg-cream px-3 py-2">
-              <img src={logo} alt="Creativo" className="h-8 w-auto" style={{ objectFit: "contain" }} />
+            <span className="inline-flex items-center rounded-xl bg-cream px-4 py-2">
+              <img src={logo} alt="Creativo" className="h-14 w-auto" style={{ objectFit: "contain" }} />
             </span>
           </Link>
           <div>
