@@ -31,7 +31,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       <div className="mx-auto flex max-w-7xl gap-8 px-4 py-8 lg:px-6">
         <aside className="sticky top-8 hidden h-[calc(100vh-4rem)] w-64 shrink-0 flex-col rounded-2xl bg-paper p-5 shadow-card lg:flex">
           <Link to="/" className="mb-8 flex items-center px-2" aria-label="Creativo home">
-            <img src={logo} alt="Creativo" className="h-9 w-auto" width={36} height={36} style={{ objectFit: "contain" }} />
+            <img src={logo} alt="Creativo" className="h-12 w-auto" style={{ objectFit: "contain" }} />
           </Link>
 
           <nav className="flex flex-col gap-1">
