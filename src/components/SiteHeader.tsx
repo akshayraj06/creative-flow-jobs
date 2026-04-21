@@ -27,7 +27,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           {user ? (
             <>
-              <Button asChild size="sm"><Link to="/dashboard">Open dashboard</Link></Button>
+              <Button asChild size="sm"><Link to="/dashboard"><span className="hidden sm:inline">Open dashboard</span><span className="sm:hidden">Dashboard</span></Link></Button>
               <Button size="sm" variant="ghost" onClick={handleLogout} aria-label="Log out">
                 <LogOut className="h-4 w-4" />
                 <span className="hidden sm:inline">Log out</span>
