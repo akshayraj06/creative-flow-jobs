@@ -3,7 +3,7 @@ import { LayoutGrid, Bookmark, Send, User, PlusSquare, LogOut, Database } from "
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { type ReactNode } from "react";
-import logo from "@/assets/creativo-logo.jpg";
+import logo from "@/assets/creativo-logo.png";
 
 type NavItem = { to: string; label: string; icon: typeof LayoutGrid; exact?: boolean };
 const navItems: NavItem[] = [
