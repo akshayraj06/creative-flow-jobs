@@ -10,11 +10,11 @@ import { Label } from "@/components/ui/label";
 import logo from "@/assets/creativo-logo.jpg";
 
 const searchSchema = z.object({
-  mode: z.enum(["login", "signup"]).optional().default("login"),
+  mode: z.enum(["login", "signup"]).optional(),
 });
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (s) => searchSchema.parse(s),
+  validateSearch: (s): { mode?: "login" | "signup" } => searchSchema.parse(s),
   head: () => ({
     meta: [
       { title: "Sign in to Creativo" },
