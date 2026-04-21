@@ -101,6 +101,13 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             </Link>
           );
         })}
+        <button
+          onClick={handleLogout}
+          className="grid h-10 w-10 place-items-center rounded-full text-foreground/70 transition hover:bg-accent"
+          aria-label="Sign out"
+        >
+          <LogOut className="h-4 w-4" />
+        </button>
       </nav>
     </div>
   );
