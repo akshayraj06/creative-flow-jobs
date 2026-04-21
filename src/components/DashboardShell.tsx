@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { LayoutGrid, Bookmark, Send, User, PlusSquare, LogOut } from "lucide-react";
+import { LayoutGrid, Bookmark, Send, User, PlusSquare, LogOut, Database } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { type ReactNode } from "react";
@@ -11,6 +11,7 @@ const navItems: NavItem[] = [
   { to: "/dashboard/saved", label: "Saved jobs", icon: Bookmark },
   { to: "/dashboard/applications", label: "Applications", icon: Send },
   { to: "/dashboard/profile", label: "Profile", icon: User },
+  { to: "/dashboard/admin", label: "Admin (CRUD)", icon: Database },
 ];
 
 export function DashboardShell({ children }: { children: ReactNode }) {

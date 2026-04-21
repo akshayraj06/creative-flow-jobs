@@ -17,6 +17,7 @@ import { Route as DashboardSavedRouteImport } from './routes/dashboard.saved'
 import { Route as DashboardProfileRouteImport } from './routes/dashboard.profile'
 import { Route as DashboardPostJobRouteImport } from './routes/dashboard.post-job'
 import { Route as DashboardApplicationsRouteImport } from './routes/dashboard.applications'
+import { Route as DashboardAdminRouteImport } from './routes/dashboard.admin'
 
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
@@ -58,11 +59,17 @@ const DashboardApplicationsRoute = DashboardApplicationsRouteImport.update({
   path: '/applications',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardAdminRoute = DashboardAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => DashboardRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRouteWithChildren
+  '/dashboard/admin': typeof DashboardAdminRoute
   '/dashboard/applications': typeof DashboardApplicationsRoute
   '/dashboard/post-job': typeof DashboardPostJobRoute
   '/dashboard/profile': typeof DashboardProfileRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/dashboard/admin': typeof DashboardAdminRoute
   '/dashboard/applications': typeof DashboardApplicationsRoute
   '/dashboard/post-job': typeof DashboardPostJobRoute
   '/dashboard/profile': typeof DashboardProfileRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRouteWithChildren
+  '/dashboard/admin': typeof DashboardAdminRoute
   '/dashboard/applications': typeof DashboardApplicationsRoute
   '/dashboard/post-job': typeof DashboardPostJobRoute
   '/dashboard/profile': typeof DashboardProfileRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/dashboard'
+    | '/dashboard/admin'
     | '/dashboard/applications'
     | '/dashboard/post-job'
     | '/dashboard/profile'
@@ -104,6 +114,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/dashboard/admin'
     | '/dashboard/applications'
     | '/dashboard/post-job'
     | '/dashboard/profile'
@@ -114,6 +125,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/dashboard'
+    | '/dashboard/admin'
     | '/dashboard/applications'
     | '/dashboard/post-job'
     | '/dashboard/profile'
@@ -185,10 +197,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardApplicationsRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/admin': {
+      id: '/dashboard/admin'
+      path: '/admin'
+      fullPath: '/dashboard/admin'
+      preLoaderRoute: typeof DashboardAdminRouteImport
+      parentRoute: typeof DashboardRoute
+    }
   }
 }
 
 interface DashboardRouteChildren {
+  DashboardAdminRoute: typeof DashboardAdminRoute
   DashboardApplicationsRoute: typeof DashboardApplicationsRoute
   DashboardPostJobRoute: typeof DashboardPostJobRoute
   DashboardProfileRoute: typeof DashboardProfileRoute
@@ -197,6 +217,7 @@ interface DashboardRouteChildren {
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardAdminRoute: DashboardAdminRoute,
   DashboardApplicationsRoute: DashboardApplicationsRoute,
   DashboardPostJobRoute: DashboardPostJobRoute,
   DashboardProfileRoute: DashboardProfileRoute,
