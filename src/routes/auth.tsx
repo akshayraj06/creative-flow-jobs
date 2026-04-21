@@ -31,7 +31,6 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const { mode } = Route.useSearch();
   const isSignup = mode === "signup";
-  void isSignup;
 
   return (
     <div className="min-h-screen bg-cream">
