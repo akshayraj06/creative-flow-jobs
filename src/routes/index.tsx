@@ -22,10 +22,14 @@ function Landing() {
       <SiteHeader />
       <Hero />
       <Marquee />
+      <BrandStrip />
       <Features />
+      <FeaturedBriefs />
       <Showcase />
+      <Process />
       <Testimonials />
       <Pricing />
+      <CTABanner />
       <Footer />
     </div>
   );
@@ -413,6 +417,144 @@ function Pricing() {
           </div>
         ))}
       </div>
+      </div>
+    </section>
+  );
+}
+
+function BrandStrip() {
+  const studios = ["LUMEN LABS", "ATELIER NORD", "MAISON&CO", "FIELD STUDIO", "ORBIT/PRESS", "KILN MEDIA", "CASA CREMA"];
+  return (
+    <section className="bg-cream">
+      <div className="mx-auto max-w-7xl px-6 py-14">
+        <div className="flex flex-wrap items-center justify-between gap-6 border-y border-ink/10 py-8">
+          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+            Trusted by independent studios
+          </span>
+          <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
+            {studios.map((s) => (
+              <span key={s} className="font-display text-lg italic text-ink/70 hover:text-ink transition">
+                {s}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const briefs = [
+  { tag: "Brand", title: "Identity Designer for boutique winery", studio: "Maison&Co · Paris", pay: "$3.2k – $5k", icon: Palette, tone: "paper" as const },
+  { tag: "Motion", title: "Senior Animator — product launch films", studio: "Lumen Labs · Remote", pay: "Full-time", icon: Video, tone: "ink" as const },
+  { tag: "Editorial", title: "Copywriter for Spring brand campaign", studio: "Orbit/Press · NYC", pay: "$95 / hr", icon: PenTool, tone: "coral" as const },
+  { tag: "Photo", title: "Lookbook Photographer, SS26 capsule", studio: "Atelier Nord · Lisbon", pay: "2-week gig", icon: Camera, tone: "paper" as const },
+];
+
+function FeaturedBriefs() {
+  return (
+    <section className="bg-paper/60 border-y border-ink/10">
+      <div className="mx-auto max-w-7xl px-6 py-24">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-xl">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-coral">§ 02 — On the wire</span>
+            <h2 className="mt-4 font-display text-5xl font-semibold tracking-tight md:text-6xl text-balance">
+              This week's <span className="italic">briefs.</span>
+            </h2>
+          </div>
+          <Link to="/dashboard" className="group inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-primary">
+            Open the feed <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          </Link>
+        </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {briefs.map((b, i) => {
+            const tone =
+              b.tone === "ink" ? "bg-ink text-cream" : b.tone === "coral" ? "bg-coral text-coral-foreground" : "bg-paper text-ink";
+            const sub = b.tone === "ink" ? "text-cream/65" : b.tone === "coral" ? "text-coral-foreground/80" : "text-muted-foreground";
+            return (
+              <article key={i} className={`group flex flex-col rounded-3xl ${tone} p-6 shadow-card ring-1 ring-ink/5 transition hover:-translate-y-1`}>
+                <div className="flex items-center justify-between">
+                  <span className={`text-[10px] uppercase tracking-[0.18em] ${sub}`}>{b.tag}</span>
+                  <b.icon className="h-4 w-4 opacity-70" />
+                </div>
+                <h3 className="mt-8 font-display text-xl font-semibold leading-snug">{b.title}</h3>
+                <div className={`mt-2 text-xs ${sub}`}>{b.studio}</div>
+                <div className="mt-6 flex items-center justify-between border-t pt-4 text-sm" style={{ borderColor: "color-mix(in oklab, currentColor 15%, transparent)" }}>
+                  <span className="font-medium">{b.pay}</span>
+                  <span className="font-mono text-[10px] uppercase tracking-widest opacity-70">Apply →</span>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const steps = [
+  { n: "01", title: "Build your studio profile", body: "Drop in a portfolio link, your skills and rates. Two minutes, done." },
+  { n: "02", title: "Get matched to real briefs", body: "We surface curated, verified roles in your craft — no spam, no ghost listings." },
+  { n: "03", title: "Apply in one tap", body: "Your portfolio rides along automatically. Spend time creating, not copy-pasting." },
+];
+
+function Process() {
+  return (
+    <section className="bg-cream">
+      <div className="mx-auto max-w-7xl px-6 py-24">
+        <div className="grid items-end gap-8 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-coral">§ 03 — How it works</span>
+            <h2 className="mt-4 font-display text-5xl font-semibold tracking-tight md:text-6xl text-balance">
+              From profile to <span className="italic">paid.</span>
+            </h2>
+          </div>
+          <p className="md:col-span-5 text-base leading-relaxed text-foreground/70 text-pretty md:pl-8 md:border-l md:border-ink/10">
+            Three steps between you and your next favorite client. No middlemen, no take rates, no algorithm games.
+          </p>
+        </div>
+        <ol className="mt-14 grid gap-6 md:grid-cols-3">
+          {steps.map((s) => (
+            <li key={s.n} className="relative rounded-3xl bg-paper p-8 shadow-card">
+              <div className="font-display text-7xl font-semibold leading-none text-coral/30">{s.n}</div>
+              <h3 className="mt-6 font-display text-2xl font-semibold">{s.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-foreground/70 text-pretty">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function CTABanner() {
+  return (
+    <section className="mx-auto max-w-7xl px-6 pb-24">
+      <div className="relative overflow-hidden rounded-[2rem] bg-ink p-10 text-cream shadow-lift md:p-16">
+        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-coral/40 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-10 h-72 w-72 rounded-full bg-primary/40 blur-3xl" />
+        <div className="relative grid items-center gap-10 md:grid-cols-12">
+          <div className="md:col-span-8">
+            <span className="text-xs font-mono uppercase tracking-[0.25em] text-coral">Ready when you are</span>
+            <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-6xl text-balance">
+              Your next <span className="italic">brief</span> is waiting.
+            </h2>
+            <p className="mt-4 max-w-lg text-cream/70">
+              Join 2,400+ designers, writers, editors and makers shipping work they're proud of.
+            </p>
+          </div>
+          <div className="md:col-span-4 flex flex-wrap gap-3 md:justify-end">
+            <Button asChild size="lg" className="rounded-full bg-coral px-7 text-base text-coral-foreground hover:bg-coral/90">
+              <Link to="/auth" search={{ mode: "signup" }}>
+                Join the studio <ArrowRight className="ml-1 h-4 w-4" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="rounded-full border-cream/30 bg-transparent px-7 text-base text-cream hover:bg-cream/10 hover:text-cream">
+              <Link to="/dashboard">Browse briefs</Link>
+            </Button>
+          </div>
+        </div>
       </div>
     </section>
   );
