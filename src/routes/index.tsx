@@ -210,14 +210,14 @@ function Features() {
   return (
     <section id="features" className="bg-cream">
       <div className="mx-auto max-w-7xl px-6 py-24">
-        <div className="grid items-end gap-6 md:grid-cols-2">
-          <div>
+        <div className="grid items-end gap-8 md:grid-cols-12">
+          <div className="md:col-span-7">
             <span className="text-xs font-mono uppercase tracking-[0.2em] text-coral">§ 01 — Manifesto</span>
             <h2 className="mt-4 font-display text-5xl font-semibold tracking-tight md:text-6xl text-balance">
               A platform that <span className="italic">respects</span> your craft.
             </h2>
           </div>
-          <p className="text-base text-foreground/70 md:text-right md:max-w-sm md:ml-auto">
+          <p className="md:col-span-5 text-base leading-relaxed text-foreground/70 text-pretty md:pl-8 md:border-l md:border-ink/10">
             We built Creativo because creative work deserves better than another generic job board.
           </p>
         </div>
