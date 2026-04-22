@@ -157,3 +157,30 @@
 .animate-float {
   animation: float-slow 8s ease-in-out infinite;
 }
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes blob {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(30px,-40px) scale(1.08); }
+  66% { transform: translate(-25px,20px) scale(0.95); }
+}
+.animate-blob { animation: blob 18s ease-in-out infinite; }
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 30s linear infinite; }
+
+@keyframes tilt {
+  0%, 100% { transform: perspective(1200px) rotateX(8deg) rotateY(-12deg); }
+  50% { transform: perspective(1200px) rotateX(4deg) rotateY(-6deg); }
+}
+.animate-tilt { animation: tilt 10s ease-in-out infinite; }
