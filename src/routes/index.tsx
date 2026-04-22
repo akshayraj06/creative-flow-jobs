@@ -71,7 +71,7 @@ function Hero() {
               alt="Creative network visualization connecting designers, brands and opportunities"
               width={1376}
               height={800}
-              className="h-full w-full object-cover object-right scale-[1.15]"
+              className="h-full w-full object-cover object-center"
             />
             {/* Subtle warm overlay to harmonize with cream palette */}
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-ink/40 via-transparent to-coral/10 mix-blend-multiply" />
