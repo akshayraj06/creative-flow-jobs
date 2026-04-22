@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Sparkles, Users, Zap, Check, Palette, PenTool, Camera, Video, Code, Music, Star, Quote } from "lucide-react";
+import heroImg from "@/assets/hero-creativo.png";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 
