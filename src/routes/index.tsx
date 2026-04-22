@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Sparkles, Users, Zap, Check, Palette, PenTool, Camera, Video, Code, Music, Star, Quote } from "lucide-react";
+import heroImg from "@/assets/hero-creativo.png";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 
@@ -42,25 +43,22 @@ function Hero() {
       </div>
 
       <div className="mx-auto max-w-7xl px-6 pb-24 pt-20 lg:pt-28">
-        {/* Editorial top headline */}
-        <div className="grid items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left: copy */}
+          <div className="lg:col-span-6">
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-ink/15 bg-paper/80 px-3 py-1 text-xs font-medium text-foreground/70 backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-coral animate-pulse" />
               Issue Nº 04 — Spring Edition
             </span>
-            <h1 className="mt-6 font-display font-semibold leading-[0.92] tracking-tight text-ink text-balance text-[18vw] sm:text-[14vw] lg:text-[10.5rem]">
-              Make<span className="text-coral">.</span>
-              <br />
-              <span className="italic">Don't</span> wait<span className="text-primary">.</span>
+            <h1 className="mt-6 font-display font-semibold leading-[0.95] tracking-tight text-ink text-balance text-5xl sm:text-6xl lg:text-7xl">
+              Find creative jobs,{" "}
+              <span className="italic text-primary">faster.</span>
             </h1>
-          </div>
-          <div className="lg:col-span-5">
-            <p className="max-w-md text-lg text-foreground/70 text-pretty">
+            <p className="mt-6 max-w-xl text-lg text-foreground/70 text-pretty">
               Creativo is the editorial home for designers, writers, editors & makers.
-              A curated feed of real briefs from verified studios. No noise. No race to the bottom.
+              A curated feed of real briefs from verified studios.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button asChild size="lg" className="rounded-full px-7 text-base shadow-lift">
                 <Link to="/auth" search={{ mode: "signup" }}>
                   Join the studio <ArrowRight className="ml-1 h-4 w-4" />
@@ -70,66 +68,52 @@ function Hero() {
                 <Link to="/dashboard">Browse briefs</Link>
               </Button>
             </div>
-          </div>
-        </div>
-
-        {/* 3D floating card scene */}
-        <div className="relative mt-20 h-[420px] sm:h-[480px]" aria-hidden="true">
-          <div className="absolute inset-0 grid place-items-center">
-            {/* Spinning ring */}
-            <div className="absolute h-[520px] w-[520px] rounded-full border border-dashed border-ink/15 animate-spin-slow" />
-            <div className="absolute h-[360px] w-[360px] rounded-full border border-ink/10 animate-spin-slow" style={{ animationDirection: "reverse", animationDuration: "45s" }} />
-
-            {/* Center medallion */}
-            <div className="relative z-10 grid h-44 w-44 place-items-center rounded-full bg-ink text-cream shadow-lift">
-              <div className="text-center">
-                <div className="font-display text-5xl font-semibold leading-none">540<span className="text-coral">+</span></div>
-                <div className="mt-1 text-[10px] uppercase tracking-[0.25em] text-cream/60">open briefs</div>
-              </div>
+            <div className="mt-10 flex items-center gap-6 text-sm text-muted-foreground">
+              <div><div className="font-display text-2xl font-semibold text-foreground">2.4k</div><div>creatives</div></div>
+              <div className="h-8 w-px bg-border" />
+              <div><div className="font-display text-2xl font-semibold text-foreground">540+</div><div>open roles</div></div>
+              <div className="h-8 w-px bg-border" />
+              <div><div className="font-display text-2xl font-semibold text-foreground">98%</div><div>verified</div></div>
             </div>
           </div>
 
-          {/* Floating cards in 3D space */}
-          <FloatCard
-            className="left-[2%] top-4 w-56"
-            tilt="-8deg"
-            tone="paper"
-            tag="Brand · Berlin"
-            title="Identity Designer"
-            meta="$3.2k – $5k"
-            icon={Palette}
-            delay="0s"
-          />
-          <FloatCard
-            className="right-[4%] top-12 w-52"
-            tilt="9deg"
-            tone="ink"
-            tag="Motion · Remote"
-            title="Senior Animator"
-            meta="Full-time"
-            icon={Video}
-            delay="1.2s"
-          />
-          <FloatCard
-            className="left-[6%] bottom-2 w-52"
-            tilt="6deg"
-            tone="coral"
-            tag="Editorial · NYC"
-            title="Copywriter, Brand"
-            meta="$95 / hr"
-            icon={PenTool}
-            delay="2.4s"
-          />
-          <FloatCard
-            className="right-[2%] bottom-6 w-56"
-            tilt="-7deg"
-            tone="paper"
-            tag="Photo · Lisbon"
-            title="Lookbook Photographer"
-            meta="2-week gig"
-            icon={Camera}
-            delay="0.6s"
-          />
+          {/* Right: hero image with floating cards */}
+          <div className="relative lg:col-span-6">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-ink shadow-lift">
+              <img
+                src={heroImg}
+                alt="Creative professional in cobalt blazer holding a sketchbook in a sunlit studio"
+                width={1152}
+                height={1440}
+                className="h-full w-full object-cover object-center"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-ink/30 via-transparent to-coral/10 mix-blend-multiply" />
+              <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-paper/85 px-3 py-1 text-[10px] font-medium uppercase tracking-widest text-ink backdrop-blur">
+                <Sparkles className="h-3 w-3 text-coral" /> Spring Cover
+              </div>
+            </div>
+
+            <FloatCard
+              className="-left-4 top-10 w-52"
+              tilt="-6deg"
+              tone="paper"
+              tag="Brand · Berlin"
+              title="Identity Designer"
+              meta="$3.2k – $5k"
+              icon={Palette}
+              delay="0s"
+            />
+            <FloatCard
+              className="-right-3 bottom-12 w-52"
+              tilt="6deg"
+              tone="coral"
+              tag="Editorial · NYC"
+              title="Copywriter, Brand"
+              meta="$95 / hr"
+              icon={PenTool}
+              delay="1.4s"
+            />
+          </div>
         </div>
       </div>
     </section>
