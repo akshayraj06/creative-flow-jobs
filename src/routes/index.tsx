@@ -379,18 +379,19 @@ const tiers = [
 
 function Pricing() {
   return (
-    <section id="pricing" className="mx-auto max-w-7xl px-6 py-24">
-      <div className="mx-auto max-w-2xl text-center">
-        <span className="text-xs font-mono uppercase tracking-[0.2em] text-coral">Pricing</span>
-        <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-5xl text-balance">
-          Simple, fair, creative-first.
+    <section id="pricing" className="bg-cream">
+      <div className="mx-auto max-w-7xl px-6 py-24">
+      <div className="max-w-2xl">
+        <span className="text-xs font-mono uppercase tracking-[0.2em] text-coral">§ 03 — Pricing</span>
+        <h2 className="mt-4 font-display text-5xl font-semibold tracking-tight md:text-6xl text-balance">
+          Simple, fair, <span className="italic">creative-first.</span>
         </h2>
       </div>
       <div className="mt-14 grid gap-6 md:grid-cols-3">
         {tiers.map((t) => (
           <div
             key={t.name}
-            className={`relative flex flex-col rounded-2xl p-8 shadow-card ${
+            className={`relative flex flex-col rounded-3xl p-8 shadow-card ${
               t.featured ? "bg-ink text-primary-foreground" : "bg-paper"
             }`}
           >
@@ -427,6 +428,7 @@ function Pricing() {
             </Button>
           </div>
         ))}
+      </div>
       </div>
     </section>
   );
