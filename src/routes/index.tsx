@@ -22,10 +22,14 @@ function Landing() {
       <SiteHeader />
       <Hero />
       <Marquee />
+      <BrandStrip />
       <Features />
+      <FeaturedBriefs />
       <Showcase />
+      <Process />
       <Testimonials />
       <Pricing />
+      <CTABanner />
       <Footer />
     </div>
   );
